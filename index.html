@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xiaomi Redmi Note 13 - Presentación hecha por el ING-YORNEY</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a73e8">
+
+  <style>
+    /* ==== ESTILOS GENERALES ==== */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a, #2b2b2b);
+      background-size: 300% 300%;
+      animation: gradientBG 12s ease infinite;
+      color: #eee;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* ==== MARCA DE AGUA ==== */
+    .watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0.08;
+      font-size: 3rem;
+      font-weight: bold;
+      color: #ff6700;
+      white-space: nowrap;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent 0 80px,
+        rgba(255, 103, 0, 0.1) 80px 160px
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+
+    .watermark::before {
+      content: "ING-YORNEY";
+      line-height: 160px;
+      display: block;
+      width: 200%;
+      height: 200%;
+      transform: rotate(-25deg);
+      color: rgba(255, 103, 0, 0.08);
+      text-align: center;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ff6700;
+      letter-spacing: 2px;
+      z-index: 1;
+      position: relative;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 2rem;
+      z-index: 1;
+      position: relative;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .hero img {
+      max-width: 400px;
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      transition: transform 0.4s;
+    }
+
+    .hero img:hover {
+      transform: scale(1.05);
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #ff6700;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #ccc;
+    }
+
+    section {
+      margin: 3rem 0;
+    }
+
+    section h2 {
+      color: #ff6700;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      border-left: 5px solid #ff6700;
+      padding-left: 10px;
+    }
+
+    .specs, .extras {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #1c1c1c;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem;
+      color: #fff;
+    }
+
+    .card p {
+      color: #bbb;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* ==== BOTONES DE NAVEGACIÓN ==== */
+    .nav-buttons {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .nav-buttons button {
+      margin: 10px;
+      padding: 15px 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff;
+      background: #ff6700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .nav-buttons button:hover {
+      background: #ff8533;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+      background: #111;
+      color: #888;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Animación FadeIn */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .fade-in {
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    .ing-yorney {
+    margin-top: 15px;
+    font-size: 0.8rem;
+    color: #ccc;
+    font-style: italic;
+    text-shadow: 0px 0px 5px rgba(0,0,0,0.3);
+}
+  </style>
+</head>
+<body>
+
+  <!-- Marca de agua repetida -->
+  <div class="watermark"></div>
+
+  <header>
+    Presentación Oficial Por el ING-YORNEY - Xiaomi Redmi Note 13
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero fade-in">
+      <img src="redmi.png" alt="Xiaomi Redmi Note 13">
+      <div class="hero-text">
+        <h1>Xiaomi Redmi Note 13</h1>
+        <p>
+          El nuevo <strong>Xiaomi Redmi Note 13</strong> redefine la experiencia móvil con un diseño elegante, 
+          rendimiento superior y una cámara de nivel profesional. Ideal para quienes buscan potencia, 
+          estilo y tecnología avanzada en un solo dispositivo.
+        </p>
+      </div>
+    </div>
+
+    <!-- ESPECIFICACIONES -->
+    <section class="fade-in">
+      <h2>Especificaciones Clave</h2>
+      <div class="specs">
+        <div class="card">
+          <h3>Pantalla</h3>
+          <p>AMOLED 6.67" FullHD+ con tasa de refresco de 120Hz, colores vibrantes y brillo máximo de 1800 nits.</p>
+        </div>
+        <div class="card">
+          <h3>Procesador</h3>
+          <p>Snapdragon 685 de 6nm para un rendimiento fluido en juegos y multitarea.</p>
+        </div>
+        <div class="card">
+          <h3>Cámara</h3>
+          <p>Sensor principal de 100MP + 2MP, fotos con gran detalle incluso en baja luz.</p>
+        </div>
+        <div class="card">
+          <h3>Batería</h3>
+          <p>5000 mAh con carga rápida de 33W para todo el día sin preocupaciones.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTRAS -->
+    <section class="fade-in">
+      <h2>Funciones Destacadas</h2>
+      <div class="extras">
+        <div class="card">
+          <h3>Memoria</h3>
+          <p>8GB de RAM + 4GB de RAM + 256GB de almacenamiento interno expandible.</p>
+        </div>
+        <div class="card">
+          <h3>Conectividad</h3>
+          <p>Compatibilidad con 4G LTE, 4.5G LTE, WiFi 5, Bluetooth 5.1 y puerto USB-C.</p>
+        </div>
+        <div class="card">
+          <h3>Seguridad</h3>
+          <p>Lector de huellas lateral ultrarrápido y desbloqueo facial.</p>
+        </div>
+        <div class="card">
+          <h3>Diseño</h3>
+          <p>Acabado premium, delgado y ligero con colores modernos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTONES DE NAVEGACIÓN -->
+    <section class="fade-in nav-buttons">
+      <h2>Explorar</h2>
+      <button onclick="window.location.href='galeria.html'">📸 Ver Galería</button>
+      <button onclick="window.location.href='videos.html'">🎥 Ver Videos</button>
+      <button onclick="window.location.href='index.html'">🏠 Volver al Inicio</button>
+      <p class="ing-yorney">Sitio Web creado por el Ing-Yorney</p>
+    </section>
+  </main>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js")
+    .then(() => console.log("Service Worker registrado"))
+    .catch(err => console.error("Error al registrar el Service Worker", err));
+}
+
+  </script>
+  <footer>
+    © 2025 Presentación por el Ing-Yorney Xiaomi Redmi Note 13 - Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>

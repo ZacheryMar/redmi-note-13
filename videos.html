@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Videos - Redmi Note 13</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      background: rgba(0,0,0,0.7);
+      padding: 20px;
+      font-size: 2em;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .video-container {
+      margin: 30px auto;
+      max-width: 800px;
+      background: #111;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0px 5px 25px rgba(0,0,0,0.5);
+    }
+
+    video {
+      width: 100%;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .controls button {
+      background: #1db954;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      color: white;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .controls button:hover {
+      background: #17a444;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 15px;
+      font-size: 0.9em;
+      background: rgba(0,0,0,0.6);
+    }
+
+    /* --- SECCIÓN DE BOTONES DE NAVEGACIÓN --- */
+.nav-buttons {
+  text-align: center;
+  margin: 40px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  backdrop-filter: blur(8px);
+  width: fit-content;
+}
+
+.nav-buttons h2 {
+  color: #fff;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+  text-shadow: 0px 0px 8px rgba(0,0,0,0.5);
+}
+
+/* Botones generales */
+.nav-buttons button {
+  background: linear-gradient(135deg, #ff5722, #e91e63);
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Efecto hover */
+.nav-buttons button:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: linear-gradient(135deg, #e91e63, #ff9800);
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.4);
+}
+
+/* Animación de entrada */
+.fade-in {
+  opacity: 0;
+  animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ing-yorney {
+    margin-top: 15px;
+    font-size: 0.8rem;
+    color: #ccc;
+    font-style: italic;
+    text-shadow: 0px 0px 5px rgba(0,0,0,0.3);
+}
+  </style>
+</head>
+<body>
+
+  <header>🎥 Galería de Videos - Redmi Note 13</header>
+
+  <div class="video-container">
+    <video id="player" controls>
+      <source src="video-1.mp4" type="video/mp4">
+      Tu navegador no soporta la reproducción de video.
+    </video>
+
+    <div class="controls">
+      <button onclick="cambiarVideo('video-1.mp4')">Video 1</button>
+    </div>
+  </div>
+
+  <footer>© 2025 - ING-YORNEY | Sitio de Demostración</footer>
+
+  <script>
+    function cambiarVideo(video) {
+      const player = document.getElementById('player');
+      player.src = video;
+      player.play();
+    }
+  </script>
+
+<!-- BOTONES DE NAVEGACIÓN -->
+    <section class="fade-in nav-buttons">
+      <h2>Explorar</h2>
+      <button onclick="window.location.href='galeria.html'">📸 Ver Galería</button>
+      <button onclick="window.location.href='videos.html'">🎥 Ver Videos</button>
+      <button onclick="window.location.href='index.html'">🏠 Volver al Inicio</button>
+      <p class="ing-yorney">Sitio Web creado por el Ing-Yorney</p>
+    </section>
+  </main>
+
+</body>
+</html>
